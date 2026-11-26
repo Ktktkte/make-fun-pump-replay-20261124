@@ -83,9 +83,20 @@ Official grader, `grade-local --driver process --worktree`
 
 Caveats: the dev window is a 1/16 sample of one day (1,222 coins); the
 final window is fresh data. Dev PnL is a gate and a guide, not a
-forecast. The stress spread (20 rebuilt copies) is reported by the
-coordinator if run; the shipped settings were chosen for breadth of the
-profitable region, not for a single best point.
+forecast — and the robustness checks say the dev profit leans on this
+window's own coins:
+- `grade-local --stress 20`: median −0.25 SOL, p10 −0.42, p90 −0.10;
+  19 of 20 rebuilt copies lost money; the dev score sits above 19 of 20
+  (v1's stress median was −0.17, 6/20 positive — v2 is MORE dev-dependent
+  than v1 on resampled windows).
+- Split-half (local sim): shipped settings −0.036 SOL on the first half
+  (23 coins) but +0.128 SOL on the second half (21 coins). The edge lives
+  in the second half's coins; the first half loses.
+- The shipped settings were chosen for breadth of the profitable region
+  on the full window, not for a single best point — but no setting tested
+  was positive on both halves or on the stress median. Treat v2 as a
+  dev-gate pass that beats v1 on dev, not as a favourite for the final
+  window.
 
 ## Files
 
